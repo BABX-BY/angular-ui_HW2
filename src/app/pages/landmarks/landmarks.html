@@ -12,7 +12,7 @@
         <div class="join w-full">
           <input
             #id
-            type="text"
+            type="number"
             placeholder="ระบุ ID..."
             class="input input-bordered join-item w-full focus:outline-none"
           />
@@ -43,23 +43,36 @@
           <select
             class="select select-bordered join-item w-full focus:outline-none"
             [(ngModel)]="country"
+            (change)="findByCountry(country())"
           >
             <option value="" disabled selected>-- เลือกประเทศ --</option>
             <option value="ญี่ปุ่น">ญี่ปุ่น</option>
             <option value="เนเธอร์แลนด์">เนเธอร์แลนด์</option>
             <option value="ประเทศไทย">ประเทศไทย</option>
           </select>
-          <button class="btn btn-primary join-item" (click)="findByCountry(country())">ค้นหา</button>
         </div>
+      </div>
+
+      <div
+        class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-base-200 pb-4"
+      >
+        <button
+          class="btn btn-outline btn-error btn-sm hover:shadow-sm transition-all"
+          (click)="clearSearch(); id.value = ''; name.value = ''; country.set('')"
+        >
+          🔄 ล้างข้อมูล
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- แก้ไข: เช็คว่ามีข้อมูลและ Array ไม่ว่างเปล่า -->
-  @if (landmarksData() && landmarksData().length > 0) {
+
+  @if (landmarksData()) {
     <div class="space-y-6">
       @for (landmark of landmarksData(); track landmark.idx) {
-        <div class="flex flex-col md:flex-row items-center justify-between gap-8 p-6 bg-base-100 shadow-md border border-base-200 rounded-2xl relative">
+        <div
+          class="flex flex-col md:flex-row items-center justify-between gap-8 p-6 bg-base-100 shadow-md border border-base-200 rounded-2xl relative"
+        >
           <!-- รูปภาพ -->
           <div class="w-full md:w-72 h-48 flex-shrink-0 relative">
             <img
@@ -89,9 +102,10 @@
       }
     </div>
   }
-  <!-- กรณีไม่พบข้อมูล -->
   @else {
-    <div class="alert alert-warning shadow-lg rounded-2xl p-6 flex items-center justify-center gap-3">
+    <div
+      class="alert alert-warning shadow-lg rounded-2xl p-6 flex items-center justify-center gap-3"
+    >
       <svg
         xmlns="http://www.w3.org/2000/svg"
         class="stroke-current shrink-0 h-6 w-6"
@@ -112,7 +126,7 @@
   }
 </div>
 
-  <!-- @if (landmarksData()) {
+<!-- @if (landmarksData()) {
     <div class="card w-96 bg-base-100 shadow-xl mt-4">
       <figure><img [src]="landmarksData().url" alt="Landmark Image" /></figure>
       <div class="card-body">
@@ -137,4 +151,3 @@
       </div>
     </div>
   } -->
-
