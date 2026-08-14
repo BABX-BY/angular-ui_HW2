@@ -1,0 +1,140 @@
+<div class="max-w-7xl mx-auto p-4 md:p-6 space-y-6">
+  <!-- 1. ส่วน Search & Filter Bar ด้านบน -->
+  <div class="bg-base-100 p-6 rounded-2xl shadow-sm border border-base-200">
+    <h1 class="text-2xl font-bold text-base-content mb-4 flex items-center gap-2">
+      📍 ค้นหาสถานที่ท่องเที่ยว (Landmarks)
+    </h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+      <!-- ค้นหาด้วย ID -->
+      <div class="form-control">
+        <label class="label text-sm font-semibold text-base-content/80">ค้นหาด้วย ID</label>
+        <div class="join w-full">
+          <input
+            #id
+            type="text"
+            placeholder="ระบุ ID..."
+            class="input input-bordered join-item w-full focus:outline-none"
+          />
+          <!-- แก้ไข: เติม .value -->
+          <button class="btn btn-primary join-item" (click)="findOne(id.value)">ค้นหา</button>
+        </div>
+      </div>
+
+      <!-- ค้นหาด้วย ชื่อ -->
+      <div class="form-control">
+        <label class="label text-sm font-semibold text-base-content/80">ค้นหาด้วยชื่อสถานที่</label>
+        <div class="join w-full">
+          <input
+            #name
+            type="text"
+            placeholder="พิมพ์ชื่อ..."
+            class="input input-bordered join-item w-full focus:outline-none"
+          />
+          <!-- แก้ไข: เติม .value -->
+          <button class="btn btn-primary join-item" (click)="findByname(name.value)">ค้นหา</button>
+        </div>
+      </div>
+
+      <!-- ตัวเลือก ประเทศ -->
+      <div class="form-control">
+        <label class="label text-sm font-semibold text-base-content/80">เลือกประเทศ</label>
+        <div class="join w-full">
+          <select
+            class="select select-bordered join-item w-full focus:outline-none"
+            [(ngModel)]="country"
+          >
+            <option value="" disabled selected>-- เลือกประเทศ --</option>
+            <option value="ญี่ปุ่น">ญี่ปุ่น</option>
+            <option value="เนเธอร์แลนด์">เนเธอร์แลนด์</option>
+            <option value="ประเทศไทย">ประเทศไทย</option>
+          </select>
+          <button class="btn btn-primary join-item" (click)="findByCountry(country())">ค้นหา</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- แก้ไข: เช็คว่ามีข้อมูลและ Array ไม่ว่างเปล่า -->
+  @if (landmarksData() && landmarksData().length > 0) {
+    <div class="space-y-6">
+      @for (landmark of landmarksData(); track landmark.idx) {
+        <div class="flex flex-col md:flex-row items-center justify-between gap-8 p-6 bg-base-100 shadow-md border border-base-200 rounded-2xl relative">
+          <!-- รูปภาพ -->
+          <div class="w-full md:w-72 h-48 flex-shrink-0 relative">
+            <img
+              [src]="landmark.url"
+              alt="Landmark Image"
+              (click)="goToDetail(landmark)"
+              class="w-full h-full object-cover rounded-xl shadow-lg cursor-pointer transition-all duration-300 ease-out hover:scale-110 hover:-translate-y-3 hover:translate-x-2 hover:shadow-2xl hover:z-20 relative"
+            />
+          </div>
+
+          <!-- ข้อมูลรายละเอียด -->
+          <div class="flex flex-col gap-2 flex-1">
+            <div class="flex items-center justify-between">
+              <h2 class="text-2xl font-bold text-base-content">
+                {{ landmark.name }}
+              </h2>
+              <span class="badge badge-primary badge-outline font-semibold">
+                {{ landmark.country }}
+              </span>
+            </div>
+
+            <p class="mt-2 text-base-content/80 leading-relaxed line-clamp-3">
+              {{ landmark.detail }}
+            </p>
+          </div>
+        </div>
+      }
+    </div>
+  }
+  <!-- กรณีไม่พบข้อมูล -->
+  @else {
+    <div class="alert alert-warning shadow-lg rounded-2xl p-6 flex items-center justify-center gap-3">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="stroke-current shrink-0 h-6 w-6"
+        fill="none"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+        />
+      </svg>
+      <span class="font-medium text-lg">
+        ไม่พบข้อมูลสถานที่ท่องเที่ยว กรุณาลองค้นหาใหม่อีกครั้ง
+      </span>
+    </div>
+  }
+</div>
+
+  <!-- @if (landmarksData()) {
+    <div class="card w-96 bg-base-100 shadow-xl mt-4">
+      <figure><img [src]="landmarksData().url" alt="Landmark Image" /></figure>
+      <div class="card-body">
+        <h2 class="card-title" class="text-blue">{{ landmarksData().name }}</h2>
+        <p>{{ landmarksData().detail }}</p>
+      </div>
+    </div>
+  } @else {
+    <div class="alert alert-warning mt-4">
+      <div>
+        <span>ไม่พบข้อมูลสถานที่ท่องเที่ยว กรุณาลองใหม่อีกครั้ง</span>
+      </div>
+    </div>
+  }
+
+  @for (landmark of landmarks; track landmark.idx) {
+    <div class="card  w-96 bg-base-100 shadow-xl mt-4">
+      <figure><img [src]="landmark.url" alt="Landmark Image" /></figure>
+      <div class="card-body">
+        <h2 class="card-title">{{ landmark.name }}</h2>
+        <p>{{ landmark.detail }}</p>
+      </div>
+    </div>
+  } -->
+

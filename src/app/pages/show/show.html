@@ -1,0 +1,74 @@
+<div class="max-w-4xl mx-auto p-4 md:p-8">
+  <!-- กรณีมี Error หรือไม่มีข้อมูล -->
+  @if (!landmark || landmark.errorMessage) {
+    <div
+      class="alert alert-error shadow-lg rounded-2xl p-6 flex items-center justify-center gap-3 text-lg font-medium"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="stroke-current shrink-0 h-7 w-7"
+        fill="none"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 9 0 0118 0z"
+        />
+      </svg>
+      <span
+        >ไม่พบข้อมูล หรือเกิดข้อผิดพลาด: {{ landmark?.errorMessage || 'ไม่พบข้อมูลสถานที่' }}</span
+      >
+    </div>
+  }
+
+  @else {
+    <div
+      class="bg-base-100 rounded-3xl shadow-2xl border border-base-200 overflow-hidden transition-all duration-300 hover:shadow-primary/10"
+    >
+      <!-- ส่วนรูปภาพขนาดใหญ่เต็มกรอบ -->
+      <div class="relative w-full h-[350px] md:h-[480px] overflow-hidden bg-base-300">
+        <img
+          [src]="landmark?.url"
+          alt="Landmark Image"
+          class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
+        ></div>
+
+        <!-- ชื่อป้ายประเทศ หรือ Badge ถ้ามี -->
+        @if (landmark?.country) {
+          <span
+            class="absolute top-4 right-4 bg-primary/90 text-primary-content backdrop-blur-md px-4 py-1.5 rounded-full text-sm font-semibold shadow-md"
+          >
+            {{ landmark?.country }}
+          </span>
+        }
+      </div>
+
+      <!-- ส่วนเนื้อหาข้อความ -->
+      <div class="p-6 md:p-10 space-y-4">
+        <h1 class="text-3xl md:text-5xl font-black text-base-content tracking-tight">
+          {{ landmark?.name }}
+        </h1>
+
+        <div class="divider my-2"></div>
+
+        <p
+          class="text-base md:text-lg text-base-content/80 leading-relaxed font-normal whitespace-pre-line"
+        >
+          {{ landmark?.detail }}
+        </p>
+
+        <!-- ปุ่มย้อนกลับ -->
+        <div class="pt-6">
+          <button onclick="history.back()" class="btn btn-outline btn-primary rounded-xl px-6">
+            ← ย้อนกลับ
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>
